@@ -41,7 +41,7 @@ p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;max-width:300px}
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   // the tile uploads meta.json last: wait for it (a fast tap can arrive while it is still uploading)
   async function meta() {
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 20; i++) {
       try { var r = await fetch(base + 'meta.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) {}
       await sleep(1500);
     }
